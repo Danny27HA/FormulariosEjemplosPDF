@@ -1,0 +1,85 @@
+<div *ngIf="order as o" class="sheet">
+  <div class="header">
+    <div class="brand">
+      <div class="logo">aa medical</div>
+    </div>
+
+    <div class="title">
+      <h2>Sales Order</h2>
+      <div class="so">{{ o.orderNumber }}</div>
+    </div>
+  </div>
+
+  <div class="top">
+    <div>
+      <h4>Bill To:</h4>
+      <div>{{ o.billToName }}</div>
+      <div>{{ o.billToCountry }}</div>
+    </div>
+
+    <div>
+      <h4>Ship To:</h4>
+      <div>{{ o.shipToName }}</div>
+      <div>{{ o.shipToCountry }}</div>
+    </div>
+
+    <div class="meta">
+      <div><b>Date:</b> {{ o.date }}</div>
+      <div><b>Sales Rep:</b> {{ o.salesRep }}</div>
+      <div><b>Terms:</b> {{ o.terms }}</div>
+      <div><b>Ship Method:</b> {{ o.shipMethod }}</div>
+      <div><b>Ship Date:</b> {{ o.shipDate }}</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Qty</th>
+        <th>Part Number</th>
+        <th>Description</th>
+        <th>Rate</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let it of o.items">
+        <td>{{ it.qty }}</td>
+        <td>{{ it.partNumber }}</td>
+        <td>{{ it.description }}</td>
+        <td>{{ it.rate | currency:'USD' }}</td>
+        <td>{{ (it.qty * it.rate) | currency:'USD' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="summary">
+    <div><b>Subtotal:</b> {{ subtotal | currency:'USD' }}</div>
+    <div><b>Credit Card Fee:</b> {{ o.creditCardFee | currency:'USD' }}</div>
+    <div><b>Shipping:</b> {{ o.shipping | currency:'USD' }}</div>
+    <div class="grand"><b>TOTAL:</b> {{ total | currency:'USD' }}</div>
+  </div>
+
+  <div class="preview-actions">
+  <button
+    mat-stroked-button
+    color="primary"
+    type="button"
+    (click)="router.navigateByUrl('/')"
+  >
+    <mat-icon>arrow_back</mat-icon>
+    Back
+  </button>
+
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    (click)="generatePdf()"
+  >
+    <mat-icon>picture_as_pdf</mat-icon>
+    Generate PDF
+  </button>
+  </div>
+</div>

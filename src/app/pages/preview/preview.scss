@@ -1,0 +1,28 @@
+.sheet { max-width: 900px; margin: 20px auto; padding: 18px; background: #fff; border: 1px solid #ddd; }
+.header { display:flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.logo { font-weight: 700; font-size: 20px; color: #2c7aa0; }
+.title h2 { margin: 0; text-align:right; }
+.so { text-align:right; opacity: .8; }
+
+.top { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin: 16px 0; }
+.meta { display:grid; gap: 6px; }
+
+table { width:100%; border-collapse: collapse; margin-top: 10px; }
+th, td { border-bottom: 1px solid #eee; padding: 10px; text-align:left; }
+th { background:#f3f3f3; }
+
+.summary { margin-top: 18px; display:grid; gap: 6px; justify-content: end; }
+.grand { margin-top: 8px; padding-top: 8px; border-top: 2px solid #ddd; font-size: 18px; }
+
+.actions { margin-top: 18px; display:flex; gap: 10px; justify-content: end; }
+
+.preview-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.preview-actions button mat-icon {
+  margin-right: 6px;
+}

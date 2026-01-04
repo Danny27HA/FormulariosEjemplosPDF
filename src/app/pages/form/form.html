@@ -1,0 +1,183 @@
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">aa</span>
+      <span class="brand-name">medical</span>
+    </div>
+
+    <div class="title">
+      <h1>Sales Order</h1>
+      <p>Fill the form and generate the PDF</p>
+    </div>
+  </header>
+
+  <form class="card" [formGroup]="form" (ngSubmit)="goPreview()">
+
+    <section class="section">
+      <h2>Order info</h2>
+
+      <div class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Order #</mat-label>
+          <input matInput formControlName="orderNumber" placeholder="SO2749080" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Date</mat-label>
+          <input matInput [matDatepicker]="dpDate" formControlName="date" />
+          <mat-datepicker-toggle matIconSuffix [for]="dpDate"></mat-datepicker-toggle>
+          <mat-datepicker #dpDate></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Sales Rep</mat-label>
+          <input matInput formControlName="salesRep" placeholder="Fernando Luna" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Terms</mat-label>
+          <input matInput formControlName="terms" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Ship Method</mat-label>
+          <input matInput formControlName="shipMethod" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Ship Date</mat-label>
+          <input matInput [matDatepicker]="dpShip" formControlName="shipDate" />
+          <mat-datepicker-toggle matIconSuffix [for]="dpShip"></mat-datepicker-toggle>
+          <mat-datepicker #dpShip></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </section>
+
+    <mat-divider></mat-divider>
+
+    <section class="section two-col">
+      <div>
+        <h2>Bill To</h2>
+        <div class="grid one">
+          <mat-form-field appearance="outline">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="billToName" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Country</mat-label>
+            <input matInput formControlName="billToCountry" />
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div>
+        <h2>Ship To</h2>
+        <div class="grid one">
+          <mat-form-field appearance="outline">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="shipToName" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Country</mat-label>
+            <input matInput formControlName="shipToCountry" />
+          </mat-form-field>
+        </div>
+      </div>
+    </section>
+
+    <mat-divider></mat-divider>
+
+    <section class="section">
+      <div class="row-between">
+        <h2>Items</h2>
+        <button mat-stroked-button type="button" (click)="addItem()">
+          <mat-icon>add</mat-icon>
+          Add item
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="items-table" formArrayName="items">
+          <thead>
+            <tr>
+              <th class="col-qty">Qty</th>
+              <th class="col-part">Part #</th>
+              <th>Description</th>
+              <th class="col-rate">Rate</th>
+              <th class="col-line">Line Total</th>
+              <th class="col-del"></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let g of items.controls; let i = index" [formGroupName]="i">
+              <td>
+                <mat-form-field appearance="outline" class="mini">
+                  <input matInput type="number" min="1" formControlName="qty" />
+                </mat-form-field>
+              </td>
+
+              <td>
+                <mat-form-field appearance="outline" class="mini">
+                  <input matInput formControlName="partNumber" />
+                </mat-form-field>
+              </td>
+
+              <td>
+                <mat-form-field appearance="outline" class="mini">
+                  <input matInput formControlName="description" />
+                </mat-form-field>
+              </td>
+
+              <td>
+                <mat-form-field appearance="outline" class="mini">
+                  <input matInput type="number" min="0" formControlName="rate" />
+                </mat-form-field>
+              </td>
+
+              <td class="money">
+                {{ ((items.at(i).value?.qty || 0) * (items.at(i).value?.rate || 0)) | number:'1.2-2' }}
+              </td>
+
+              <td class="col-del">
+                <button mat-icon-button color="warn" type="button" (click)="removeItem(i)" title="Remove">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <mat-divider></mat-divider>
+
+    <section class="section totals">
+      <div class="totals-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Credit Card Fee</mat-label>
+          <input matInput type="number" min="0" formControlName="creditCardFee" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Shipping</mat-label>
+          <input matInput type="number" min="0" formControlName="shipping" />
+        </mat-form-field>
+
+        <div class="summary">
+          <div class="sum-row"><span>Subtotal</span><b>{{ subtotalValue | number:'1.2-2' }}</b></div>
+          <div class="sum-row"><span>Total</span><b class="big">{{ totalValue | number:'1.2-2' }}</b></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" type="submit">
+          Preview
+        </button>
+      </div>
+    </section>
+
+  </form>
+</div>
